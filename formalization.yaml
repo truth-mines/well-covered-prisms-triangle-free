@@ -41,25 +41,6 @@ classification:
     - 05C76
     - 05C75
 sources:
-  - title: >-
-      Proof of Hartnell-Rall-Wash Conjecture 4.1 and Characterization of Well-Covered Prisms of
-      Triangle-Free Graphs
-    type: original-proof
-    location: >-
-      Challenge.lean, Solution.lean, WellCoveredPrisms/Regions.lean, and
-      WellCoveredPrisms/Classification.lean
-    authors:
-      - Toru Tanaka
-    relationship: other
-    note: >-
-      Self-contained Lean 4.35.0 proof of Theorem A and Corollary B (proving Conjecture 4.1 of
-      Hartnell, Rall, and Wash 2018 for all finite triangle-free graphs), combined with a
-      self-contained exchange proof of the converse (Proposition 12 in
-      WellCoveredPrisms/Classification.lean, generalizing Theorems 2.3 and 3.9 of Hartnell, Rall,
-      and Wash 2018 to allow isolated vertices) to obtain Theorem C. A 2026-12-06 search across 12
-      public venues and OpenAlex citing works (recorded in review.notes) found no prior proof or
-      formalization of Conjecture 4.1; priority and novelty outside the searched venues and
-      unindexed literature are unknown.
   - title: "On Well-Covered Cartesian Products"
     type: paper
     id: "doi:10.1007/s00373-018-1943-3"
@@ -70,12 +51,20 @@ sources:
       - Bert L. Hartnell
       - Douglas F. Rall
       - Kirsti Wash
-    relationship: other
+    relationship: adapts
     note: >-
-      Also available as arXiv:1703.08716. Poses Conjecture 4.1 proved unconditionally here, proves
-      the girth >= 5 case (Theorem 3.8) and minimum-degree-1 case (Corollary 3.7), and proves the
-      converse without isolated vertices (Theorems 2.3 and 3.9, Corollary 3.10), which this
-      formalization generalizes to allow isolated vertices.
+      Also available as arXiv:1703.08716. Poses Conjecture 4.1, proves the girth >= 5 case
+      (Theorem 3.8) and minimum-degree-1 case (Corollary 3.7), and proves the converse ("if"
+      direction) without isolated vertices (Theorems 2.3 and 3.9, Corollary 3.10), which this
+      formalization adapts and generalizes to allow isolated vertices via a self-contained exchange
+      proof (Proposition 12 in WellCoveredPrisms/Classification.lean) to obtain Theorem C.
+      Separate contribution of this formalization: a self-contained Lean 4.35.0 proof of Theorem A
+      and Corollary B (proving Conjecture 4.1 unconditionally for all finite triangle-free graphs
+      without requiring a 4-cycle, via five prism certificates and a maximal far-part reduction in
+      WellCoveredPrisms/Regions.lean and WellCoveredPrisms/Classification.lean). A 2026-12-06
+      uncached search across 12 public venues and OpenAlex citing works (recorded in review.notes)
+      found no prior proof or formalization of Conjecture 4.1; mathematical priority and novelty
+      outside the searched venues and unindexed literature are unknown.
   - title: "Some covering concepts in graphs"
     type: paper
     location: "Journal of Combinatorial Theory 8 (1970), 91-98"
