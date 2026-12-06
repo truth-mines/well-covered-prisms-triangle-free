@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Characterization of Well-Covered Prisms of Triangle-Free Graphs (Hartnell-Rall-Wash Conjecture 4.1)
+  description: >-
+    Standalone Lean 4.35.0 formalization resolving Conjecture 4.1 of Bert L. Hartnell, Douglas F.
+    Rall, and Kirsti Wash ("On Well-Covered Cartesian Products", Graphs and Combinatorics 34(6)
+    (2018), 1259-1268; arXiv:1703.08716) and giving a complete characterization of well-covered
+    prisms of finite triangle-free graphs. Directly over Mathlib's SimpleGraph, SimpleGraph.boxProd,
+    SimpleGraph.CliqueFree, SimpleGraph.IsIndepSet, and Maximal, we prove that for every finite
+    triangle-free simple graph G: (1) if the prism G boxProd K_2 is well-covered, then every
+    isolatable vertex of G is isolated (not_adj_of_isIsolatable_of_isWellCovered_prism, Theorem A);
+    (2) in particular, if G is connected with at least two vertices and G boxProd K_2 is
+    well-covered, then G has no isolatable vertex (not_isIsolatable_of_isWellCovered_prism,
+    Corollary B), settling Hartnell-Rall-Wash Conjecture 4.1 without requiring a 4-cycle; and
+    (3) the prism G boxProd K_2 is well-covered if and only if every isolatable vertex of G has
+    no neighbour (isWellCovered_prism_iff and isWellCovered_prism_iff_of_connected, Theorem C).
+    The "if" direction (Proposition 12) generalizes Theorems 2.3 and 3.9 of Hartnell, Rall, and
+    Wash (2018) to allow isolated vertices; the novel contribution is the unconditional "only if"
+    direction covering all triangle-free graphs (including girth-4 graphs containing 4-cycles and
+    having minimum degree at least 2), proved via five prism certificates and a maximal far-part
+    reduction. Every proof is checked by the Lean 4.35.0 kernel with zero sorry outside
+    Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C69
+    - 05C76
+    - 05C75
+sources:
+  - title: >-
+      Proof of Hartnell-Rall-Wash Conjecture 4.1 and Characterization of Well-Covered Prisms of
+      Triangle-Free Graphs
+    type: original-proof
+    authors:
+      - Toru Tanaka
+    relationship: other
+    note: >-
+      Original proof and self-contained Lean 4.35.0 formalization of Theorem A and Corollary B
+      settling Conjecture 4.1 of Hartnell, Rall, and Wash (2018) for all finite triangle-free
+      graphs, combined with a self-contained exchange proof of the converse (Proposition 12,
+      generalizing Theorems 2.3 and 3.9 of Hartnell-Rall-Wash to allow isolated vertices) to give
+      the full equivalence in Theorem C.
+  - title: "On Well-Covered Cartesian Products"
+    type: paper
+    id: "doi:10.1007/s00373-018-1943-3"
+    authors:
+      - Bert L. Hartnell
+      - Douglas F. Rall
+      - Kirsti Wash
+    relationship: other
+    note: >-
+      Graphs and Combinatorics 34(6) (2018), 1259–1268 (also arXiv:1703.08716). States Conjecture
+      4.1 proved here, proves the girth >= 5 case (Theorem 3.8) and minimum-degree-1 case
+      (Corollary 3.7), and proves the converse without isolated vertices (Theorems 2.3 and 3.9,
+      Corollary 3.10).
+  - title: "Some covering concepts in graphs"
+    type: paper
+    authors:
+      - Michael D. Plummer
+    relationship: other
+    note: >-
+      Journal of Combinatorial Theory 8 (1970), 91–98 (Elsevier PII DOI recorded in .zenodo.json).
+      Introduces well-covered graphs.
+  - title: "A Characterization of Well Covered Graphs of Girth 5 or Greater"
+    type: paper
+    id: "doi:10.1006/jctb.1993.1005"
+    authors:
+      - Arthur Finbow
+      - Bert L. Hartnell
+      - Richard J. Nowakowski
+    relationship: other
+    note: >-
+      Journal of Combinatorial Theory, Series B 57 (1993), 44–68. Classical classification of
+      well-covered graphs of girth at least 5 used in Hartnell-Rall-Wash (2018).
+  - title: "On the Cartesian Product of Non Well-Covered Graphs"
+    type: paper
+    id: "doi:10.37236/2299"
+    authors:
+      - Bert L. Hartnell
+      - Douglas F. Rall
+    relationship: other
+    note: >-
+      Electronic Journal of Combinatorics 20(2) (2013), #P21 (also arXiv:1204.6681). Background
+      result showing that if G boxProd H is well-covered then G or H is well-covered.
+  - title: "A characterization of well-dominated Cartesian products"
+    type: paper
+    id: "doi:10.1016/j.disc.2024.113904"
+    authors:
+      - Kirsti Kuenzel
+      - Douglas F. Rall
+    relationship: other
+    note: >-
+      Discrete Mathematics 347 (2024), 113904 (also arXiv:2306.04105). Classifies well-dominated
+      Cartesian products, a strictly stronger property than well-coveredness.
+  - title: "Well-Covered Powers: Cartesian Products and Cayley Graphs"
+    type: preprint
+    id: "doi:10.48550/arXiv.2611.03956"
+    authors:
+      - Haobo Ma
+      - Thanh Vu
+      - Wenlin Zhang
+    relationship: other
+    note: >-
+      Recent related work studying well-covered powers of Cartesian products.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all four headline theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound) and zero
+    native_decide. Covers all finite triangle-free simple graphs without girth-5, 4-cycle, or
+    minimum-degree restrictions. Corollary D of the accompanying analysis (combining Theorem C
+    with Corollary 3.6 of Hartnell-Rall-Wash 2018 for arbitrary triangle-free Cartesian products
+    G boxProd H) is not formalized here because Corollary 3.6 of the 2018 paper is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted mathematical discovery of the five prism-certificate lemmas and maximal
+        far-part reduction, Lean 4.35.0 formalization over Mathlib, automated statement-fidelity
+        and literature audits, and standalone module-system packaging under human supervision by
+        Toru Tanaka.
+  notes: >-
+    Agentic LLM workflows assisted with discovering the certificate-based proof of Theorem A,
+    writing the self-contained Lean 4.35.0 formalization over Mathlib, and packaging this
+    standalone Palomar Comparator repository under supervision by Toru Tanaka. Every step is
+    verified mechanically by the Lean 4.35.0 kernel.
+fidelity:
+  divergences: >-
+    All definitions in Challenge.lean are stated directly over Mathlib's SimpleGraph,
+    SimpleGraph.boxProd, SimpleGraph.CliqueFree 3, SimpleGraph.IsIndepSet, and Maximal. Three
+    formalization conventions deserve explicit disclosure:
+    (1) Triangle-freeness and 4-cycle hypothesis: Hartnell, Rall, and Wash (2018) state
+    Conjecture 4.1 for connected triangle-free graphs that contain a 4-cycle. Our Theorem A and
+    Corollary B (not_isIsolatable_of_isWellCovered_prism) prove the strictly stronger result
+    without requiring a 4-cycle (using Mathlib's G.CliqueFree 3 and [Nontrivial V] + G.Connected),
+    which immediately implies Conjecture 4.1.
+    (2) Isolatable vertices and boundary cases (J = empty, K_1, disconnected graphs): IsIsolatable
+    allows J = empty, so on K_1 the unique vertex is isolatable and isolated. Accordingly,
+    [Nontrivial V] (|V| >= 2) is essential in not_isIsolatable_of_isWellCovered_prism and
+    isWellCovered_prism_iff_of_connected (excluding K_1), while the unrestricted Theorem C
+    (isWellCovered_prism_iff) covers empty, disconnected, and isolated-vertex graphs by requiring
+    every isolatable vertex to have no neighbour.
+    (3) Prism representation and finite maximal independent sets: the prism G boxProd K_2 is
+    represented canonically as G □ (⊤ : SimpleGraph Bool) using Mathlib's SimpleGraph.boxProd and
+    the complete graph on Bool. IsWellCovered quantifies over Finset W using Mathlib's
+    Maximal (fun u : Finset W => H.IsIndepSet (u : Set W)), which coincides with all maximal
+    independent sets on the finite vertex types V × Bool (all four theorems assume [Fintype V]).
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Automated statement-fidelity, literature, and Lean hygiene audit"
+    - "Standalone Lean 4.35.0 build, axiom, and Palomar Comparator verification"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka
+    supervised the workflow as responsible author and maintainer. Palomar Comparator checks
+    all four headline theorems listed in comparator.json; Lean 4.35.0 checks all modules in
+    WellCoveredPrisms/.
+alignment:
+  namespace: WellCoveredPrisms
+  statements:
+    - source: "Theorem A: in a triangle-free graph with well-covered prism, every isolatable vertex is isolated"
+      lean: "WellCoveredPrisms.not_adj_of_isIsolatable_of_isWellCovered_prism"
+      module: Challenge
+      status: proved
+      note: >-
+        Core new necessity result proved for all finite triangle-free simple graphs without
+        connectivity, minimum-degree, or 4-cycle assumptions.
+    - source: "Corollary B (Hartnell-Rall-Wash Conjecture 4.1): connected nontrivial triangle-free graph with well-covered prism has no isolatable vertex"
+      lean: "WellCoveredPrisms.not_isIsolatable_of_isWellCovered_prism"
+      module: Challenge
+      status: proved
+      note: >-
+        Settles Conjecture 4.1 of Hartnell, Rall, and Wash (2018, arXiv:1703.08716), strictly
+        strengthening it by dropping the 4-cycle hypothesis.
+    - source: "Theorem C: characterization of well-covered prisms of all finite triangle-free graphs"
+      lean: "WellCoveredPrisms.isWellCovered_prism_iff"
+      module: Challenge
+      status: proved
+      note: >-
+        Combines Theorem A with the self-contained converse (generalizing Theorems 2.3 and 3.9 of
+        Hartnell-Rall-Wash 2018 to allow isolated vertices).
+    - source: "Theorem C (connected nontrivial form)"
+      lean: "WellCoveredPrisms.isWellCovered_prism_iff_of_connected"
+      module: Challenge
+      status: proved
+      note: >-
+        For connected triangle-free graphs on at least two vertices, G □ K_2 is well-covered iff
+        G has no isolatable vertex.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."

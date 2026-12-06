@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WellCoveredPrisms.not_adj_of_isIsolatable_of_isWellCovered_prism",
+    "WellCoveredPrisms.not_isIsolatable_of_isWellCovered_prism",
+    "WellCoveredPrisms.isWellCovered_prism_iff",
+    "WellCoveredPrisms.isWellCovered_prism_iff_of_connected"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
