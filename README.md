@@ -1,7 +1,7 @@
 # Characterization of Well-Covered Prisms of Triangle-Free Graphs (Lean 4)
 
-A standalone Lean 4.35.0 formalization over Mathlib settling **Conjecture 4.1 of Hartnell, Rall,
-and Wash** (*Graphs and Combinatorics* 34(6) (2018), 1259–1268; `arXiv:1703.08716`) and proving a
+A standalone Lean 4.35.0 formalization over Mathlib proving **Conjecture 4.1 of Hartnell, Rall,
+and Wash** (*Graphs and Combinatorics* 34(6) (2018), 1259–1268; `arXiv:1703.08716`) and giving a
 complete characterization of well-covered prisms of finite triangle-free simple graphs.
 
 A finite simple graph is *well-covered* when all of its maximal independent sets have the same
@@ -20,10 +20,30 @@ Palomar Comparator:
 | `WellCoveredPrisms.isWellCovered_prism_iff` | **Theorem C:** For triangle-free $G$, $G \mathbin{\square} K_2$ is well-covered iff every isolatable vertex of $G$ is isolated. |
 | `WellCoveredPrisms.isWellCovered_prism_iff_of_connected` | **Theorem C (connected):** For connected triangle-free $G$ with $|V(G)| \ge 2$, $G \mathbin{\square} K_2$ is well-covered iff $G$ has no isolatable vertex. |
 
-The "if" direction (`isWellCovered_prism_of_isolatable_imp_isolated`) generalizes Theorems 2.3 and
-3.9 of Hartnell, Rall, and Wash (2018) to allow isolated vertices; the novel contribution is the
-unrestricted "only if" direction covering all finite triangle-free graphs (including girth-4 graphs
-containing 4-cycles with minimum degree at least 2).
+The "if" direction (`isWellCovered_prism_of_isolatable_imp_isolated`, Proposition 12 in
+`WellCoveredPrisms/Classification.lean`) generalizes Theorems 2.3 and 3.9 of Hartnell, Rall, and
+Wash (2018) to allow isolated vertices. The main addition beyond the 2018 paper is the unrestricted
+"only if" direction covering all finite triangle-free graphs (including girth-4 graphs containing
+4-cycles with minimum degree at least 2).
+
+## Literature search and priority status
+
+On 2026-12-06, an uncached search across 12 public venues (arXiv, OpenAlex, Hexagon Math, Zenodo,
+Palomar Registry, GitHub repositories, GitHub code, GitHub issues and PRs,
+`google-deepmind/formal-conjectures` issues and PRs, `lefttosolve2/open-math-agents`,
+`isitsolved.com`, and five public AI-math repository indexes, excluding this repository) ran both
+targeted queries (`"well-covered prism triangle-free"`, `"well-covered Cartesian product K_2
+triangle-free"`, `"Hartnell Rall well-covered prism"`, `"Topp Volkmann well-covered prism"`,
+returning 0 hits across all 12 venues) and broader phrase queries (`"well-covered Cartesian
+products"`, `"well-covered prism"`, `"isolatable vertex"`, `"1703.08716"`, returning Hartnell, Rall,
+and Wash 2018, Hartnell and Rall 2013, related post-2018 product papers, and unrelated matches, with
+no proof or formalization of Conjecture 4.1). A direct OpenAlex
+citation check for `doi:10.1007/s00373-018-1943-3` on 2026-12-06 returned 8 citing works
+(2020-2026), none of which resolves Conjecture 4.1. Because unindexed or paywalled journals,
+MathSciNet, zbMATH, Google Scholar, and manuscripts not citing the 2018 paper were not exhaustively
+checked, mathematical priority and novelty outside the searched venues and literature are unknown.
+Literature searches and statement-fidelity checks are separate automated external checks and are not
+verified by Lean's kernel.
 
 ## Module layout
 
@@ -45,13 +65,18 @@ Requires Lean `v4.35.0` (see `lean-toolchain`):
 lake build Challenge Solution
 ```
 
-All proofs use only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`),
-with zero `sorry` outside `Challenge.lean` and zero `native_decide`.
+Lean's kernel (`v4.35.0`) and Palomar Comparator verify the formal Lean proofs in `Solution.lean`
+and `WellCoveredPrisms/` against the four theorem types in `Challenge.lean`. All formal proofs use
+only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`
+outside `Challenge.lean` and zero `native_decide`. Separate automated literature and
+statement-fidelity checks are external checks and are not verified by Lean's kernel.
 
 ## References
 
 - M. D. Plummer, *Some covering concepts in graphs*, J. Combin. Theory 8 (1970), 91–98,
   [DOI:10.1016/s0021-9800(70)80011-4](https://doi.org/10.1016/s0021-9800%2870%2980011-4).
+- J. Topp and L. Volkmann, *On the well-coveredness of products of graphs*, Ars Combinatoria 33
+  (1992), 199–215.
 - A. Finbow, B. L. Hartnell, and R. J. Nowakowski, *A characterization of well covered graphs of
   girth 5 or greater*, J. Combin. Theory Ser. B 57 (1993), 44–68,
   [DOI:10.1006/jctb.1993.1005](https://doi.org/10.1006/jctb.1993.1005).

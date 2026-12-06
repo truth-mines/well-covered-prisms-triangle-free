@@ -4,7 +4,7 @@ project:
   name: >-
     Characterization of Well-Covered Prisms of Triangle-Free Graphs (Hartnell-Rall-Wash Conjecture 4.1)
   description: >-
-    Standalone Lean 4.35.0 formalization resolving Conjecture 4.1 of Bert L. Hartnell, Douglas F.
+    Standalone Lean 4.35.0 formalization proving Conjecture 4.1 of Bert L. Hartnell, Douglas F.
     Rall, and Kirsti Wash ("On Well-Covered Cartesian Products", Graphs and Combinatorics 34(6)
     (2018), 1259-1268; arXiv:1703.08716) and giving a complete characterization of well-covered
     prisms of finite triangle-free graphs. Directly over Mathlib's SimpleGraph, SimpleGraph.boxProd,
@@ -13,16 +13,21 @@ project:
     isolatable vertex of G is isolated (not_adj_of_isIsolatable_of_isWellCovered_prism, Theorem A);
     (2) in particular, if G is connected with at least two vertices and G boxProd K_2 is
     well-covered, then G has no isolatable vertex (not_isIsolatable_of_isWellCovered_prism,
-    Corollary B), settling Hartnell-Rall-Wash Conjecture 4.1 without requiring a 4-cycle; and
+    Corollary B), proving Hartnell-Rall-Wash Conjecture 4.1 without requiring a 4-cycle; and
     (3) the prism G boxProd K_2 is well-covered if and only if every isolatable vertex of G has
     no neighbour (isWellCovered_prism_iff and isWellCovered_prism_iff_of_connected, Theorem C).
-    The "if" direction (Proposition 12) generalizes Theorems 2.3 and 3.9 of Hartnell, Rall, and
-    Wash (2018) to allow isolated vertices; the novel contribution is the unconditional "only if"
-    direction covering all triangle-free graphs (including girth-4 graphs containing 4-cycles and
-    having minimum degree at least 2), proved via five prism certificates and a maximal far-part
-    reduction. Every proof is checked by the Lean 4.35.0 kernel with zero sorry outside
-    Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
-    Classical.choice, Quot.sound).
+    The "if" direction (Proposition 12 in WellCoveredPrisms/Classification.lean) generalizes
+    Theorems 2.3 and 3.9 of Hartnell, Rall, and Wash (2018) to allow isolated vertices. The main
+    addition beyond the 2018 paper is the unconditional "only if" direction covering all finite
+    triangle-free graphs (including girth-4 graphs containing 4-cycles and having minimum degree at
+    least 2), proved via five prism certificates and a maximal far-part reduction. An uncached
+    literature and registry search on 2026-12-06 across 12 public venues plus OpenAlex citation
+    tracking of doi:10.1007/s00373-018-1943-3 (detailed in review.notes) found no prior proof or
+    formalization of Conjecture 4.1; mathematical priority and novelty outside the searched venues
+    and unindexed literature are unknown. All formal Lean proofs in Solution.lean and
+    WellCoveredPrisms/ are checked by the Lean 4.35.0 kernel with zero sorry outside Challenge.lean,
+    zero native_decide, and only the three standard Lean axioms (propext, Classical.choice,
+    Quot.sound).
   authors:
     - Toru Tanaka
   responsible_maintainers:
@@ -40,77 +45,100 @@ sources:
       Proof of Hartnell-Rall-Wash Conjecture 4.1 and Characterization of Well-Covered Prisms of
       Triangle-Free Graphs
     type: original-proof
+    location: >-
+      Challenge.lean, Solution.lean, WellCoveredPrisms/Regions.lean, and
+      WellCoveredPrisms/Classification.lean
     authors:
       - Toru Tanaka
     relationship: other
     note: >-
-      Original proof and self-contained Lean 4.35.0 formalization of Theorem A and Corollary B
-      settling Conjecture 4.1 of Hartnell, Rall, and Wash (2018) for all finite triangle-free
-      graphs, combined with a self-contained exchange proof of the converse (Proposition 12,
-      generalizing Theorems 2.3 and 3.9 of Hartnell-Rall-Wash to allow isolated vertices) to give
-      the full equivalence in Theorem C.
+      Self-contained Lean 4.35.0 proof of Theorem A and Corollary B (proving Conjecture 4.1 of
+      Hartnell, Rall, and Wash 2018 for all finite triangle-free graphs), combined with a
+      self-contained exchange proof of the converse (Proposition 12 in
+      WellCoveredPrisms/Classification.lean, generalizing Theorems 2.3 and 3.9 of Hartnell, Rall,
+      and Wash 2018 to allow isolated vertices) to obtain Theorem C. A 2026-12-06 search across 12
+      public venues and OpenAlex citing works (recorded in review.notes) found no prior proof or
+      formalization of Conjecture 4.1; priority and novelty outside the searched venues and
+      unindexed literature are unknown.
   - title: "On Well-Covered Cartesian Products"
     type: paper
     id: "doi:10.1007/s00373-018-1943-3"
+    location: >-
+      Graphs and Combinatorics 34(6) (2018), 1259-1268; Conjecture 4.1, Theorems 2.3, 3.8, and 3.9,
+      Corollaries 3.6, 3.7, and 3.10
     authors:
       - Bert L. Hartnell
       - Douglas F. Rall
       - Kirsti Wash
     relationship: other
     note: >-
-      Graphs and Combinatorics 34(6) (2018), 1259–1268 (also arXiv:1703.08716). States Conjecture
-      4.1 proved here, proves the girth >= 5 case (Theorem 3.8) and minimum-degree-1 case
-      (Corollary 3.7), and proves the converse without isolated vertices (Theorems 2.3 and 3.9,
-      Corollary 3.10).
+      Also available as arXiv:1703.08716. Poses Conjecture 4.1 proved unconditionally here, proves
+      the girth >= 5 case (Theorem 3.8) and minimum-degree-1 case (Corollary 3.7), and proves the
+      converse without isolated vertices (Theorems 2.3 and 3.9, Corollary 3.10), which this
+      formalization generalizes to allow isolated vertices.
   - title: "Some covering concepts in graphs"
     type: paper
+    location: "Journal of Combinatorial Theory 8 (1970), 91-98"
     authors:
       - Michael D. Plummer
-    relationship: other
+    relationship: background
     note: >-
-      Journal of Combinatorial Theory 8 (1970), 91–98 (Elsevier PII DOI recorded in .zenodo.json).
-      Introduces well-covered graphs.
+      Introduces well-covered graphs (Elsevier PII DOI recorded in .zenodo.json).
+  - title: "On the well-coveredness of products of graphs"
+    type: paper
+    location: "Ars Combinatoria 33 (1992), 199-215"
+    authors:
+      - Jerzy Topp
+      - Lutz Volkmann
+    relationship: background
+    note: >-
+      Early study of well-coveredness of graph products cited in Hartnell, Rall, and Wash (2018);
+      queried in the 2026-12-06 prior-art search.
   - title: "A Characterization of Well Covered Graphs of Girth 5 or Greater"
     type: paper
     id: "doi:10.1006/jctb.1993.1005"
+    location: "Journal of Combinatorial Theory, Series B 57 (1993), 44-68"
     authors:
       - Arthur Finbow
       - Bert L. Hartnell
       - Richard J. Nowakowski
-    relationship: other
+    relationship: background
     note: >-
-      Journal of Combinatorial Theory, Series B 57 (1993), 44–68. Classical classification of
-      well-covered graphs of girth at least 5 used in Hartnell-Rall-Wash (2018).
+      Classical classification of well-covered graphs of girth at least 5 used in Hartnell, Rall,
+      and Wash (2018).
   - title: "On the Cartesian Product of Non Well-Covered Graphs"
     type: paper
     id: "doi:10.37236/2299"
+    location: "Electronic Journal of Combinatorics 20(2) (2013), #P21"
     authors:
       - Bert L. Hartnell
       - Douglas F. Rall
-    relationship: other
+    relationship: background
     note: >-
-      Electronic Journal of Combinatorics 20(2) (2013), #P21 (also arXiv:1204.6681). Background
-      result showing that if G boxProd H is well-covered then G or H is well-covered.
+      Also available as arXiv:1204.6681. Background result showing that if G boxProd H is
+      well-covered then G or H is well-covered.
   - title: "A characterization of well-dominated Cartesian products"
     type: paper
     id: "doi:10.1016/j.disc.2024.113904"
+    location: "Discrete Mathematics 347 (2024), Article 113904"
     authors:
       - Kirsti Kuenzel
       - Douglas F. Rall
-    relationship: other
+    relationship: background
     note: >-
-      Discrete Mathematics 347 (2024), 113904 (also arXiv:2306.04105). Classifies well-dominated
-      Cartesian products, a strictly stronger property than well-coveredness.
+      Also available as arXiv:2306.04105. Classifies well-dominated Cartesian products, a strictly
+      stronger property than well-coveredness.
   - title: "Well-Covered Powers: Cartesian Products and Cayley Graphs"
     type: preprint
     id: "doi:10.48550/arXiv.2611.03956"
+    location: "arXiv:2611.03956"
     authors:
       - Haobo Ma
       - Thanh Vu
       - Wenlin Zhang
-    relationship: other
+    relationship: background
     note: >-
-      Recent related work studying well-covered powers of Cartesian products.
+      Related work studying well-covered powers of Cartesian products and Cayley graphs.
 status:
   scope: >-
     Complete sorry-free Lean 4.35.0 formalization of all four headline theorems in Challenge.lean
@@ -130,14 +158,19 @@ automation:
     - method: agent
       tool_setup: >-
         AI-assisted mathematical discovery of the five prism-certificate lemmas and maximal
-        far-part reduction, Lean 4.35.0 formalization over Mathlib, automated statement-fidelity
-        and literature audits, and standalone module-system packaging under human supervision by
-        Toru Tanaka.
+        far-part reduction, Lean 4.35.0 formalization over Mathlib, and standalone module-system
+        packaging under human supervision by Toru Tanaka. Separate automated scripts and agent
+        checks performed the dated literature search, citation checks, statement-fidelity audit,
+        and repository hygiene audit.
   notes: >-
     Agentic LLM workflows assisted with discovering the certificate-based proof of Theorem A,
     writing the self-contained Lean 4.35.0 formalization over Mathlib, and packaging this
-    standalone Palomar Comparator repository under supervision by Toru Tanaka. Every step is
-    verified mechanically by the Lean 4.35.0 kernel.
+    standalone Palomar Comparator repository under supervision by Toru Tanaka. Lean's kernel
+    (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean proofs, checking
+    that the four theorem declarations in Solution.lean match the types in Challenge.lean using
+    only the three permitted standard axioms (propext, Classical.choice, Quot.sound) with zero
+    sorry and zero native_decide. Literature searches, citation resolution, and statement-fidelity
+    audits are separate automated and external checks that are not verified by Lean's kernel.
 fidelity:
   divergences: >-
     All definitions in Challenge.lean are stated directly over Mathlib's SimpleGraph,
@@ -162,13 +195,32 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "Automated statement-fidelity, literature, and Lean hygiene audit"
-    - "Standalone Lean 4.35.0 build, axiom, and Palomar Comparator verification"
+    - "Separate automated statement-fidelity, literature-search, and repository hygiene checks (not kernel-verified)"
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, and Palomar Comparator check on the formal proofs"
   notes: >-
-    No independent human mathematical peer review has been performed yet; Toru Tanaka
-    supervised the workflow as responsible author and maintainer. Palomar Comparator checks
-    all four headline theorems listed in comparator.json; Lean 4.35.0 checks all modules in
-    WellCoveredPrisms/.
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Mechanical verification applies only to the
+    formal Lean proofs: Lean 4.35.0 checks all modules in WellCoveredPrisms/ and Solution.lean,
+    and Palomar Comparator checks the four theorem declarations listed in comparator.json against
+    Challenge.lean under the permitted standard axioms. Separately, automated external checks
+    inspected statement fidelity, citation resolution, and prior literature; those checks are not
+    verified by Lean's kernel. Dated prior-art search (2026-12-06, uncached across 12 public
+    venues: arXiv, OpenAlex, Hexagon Math, Zenodo, Palomar Registry, GitHub repositories, GitHub
+    code, GitHub issues/PRs, google-deepmind/formal-conjectures issues/PRs,
+    lefttosolve2/open-math-agents, isitsolved.com, and five public AI-math repository indexes,
+    excluding this repository): targeted queries ("well-covered prism triangle-free",
+    "well-covered Cartesian product K_2 triangle-free", "Hartnell Rall well-covered prism",
+    "Topp Volkmann well-covered prism") returned 0 hits across all 12 venues; broader phrase
+    queries ("well-covered Cartesian products", "well-covered prism", "isolatable vertex",
+    "1703.08716") retrieved Hartnell, Rall, and Wash (2018; arXiv:1703.08716), Hartnell and Rall
+    (2013), related post-2018 works on well-dominated products, direct products, well-hued graphs,
+    well-covered powers of Cartesian products, and independence complexes of paths times cycles,
+    plus unrelated keyword matches, with no proof or formalization of Conjecture 4.1. A direct
+    OpenAlex citation query for doi:10.1007/s00373-018-1943-3 on 2026-12-06 returned 8 citing
+    works (2020-2026), none of which settles Conjecture 4.1. Coverage limits apply: unindexed or
+    paywalled journals, MathSciNet, zbMATH, Google Scholar, and manuscripts not citing the 2018
+    paper were not exhaustively searched, so mathematical priority and novelty outside the
+    searched venues and literature are unknown.
 alignment:
   namespace: WellCoveredPrisms
   statements:
@@ -177,14 +229,14 @@ alignment:
       module: Challenge
       status: proved
       note: >-
-        Core new necessity result proved for all finite triangle-free simple graphs without
+        Unconditional necessity result proved for all finite triangle-free simple graphs without
         connectivity, minimum-degree, or 4-cycle assumptions.
     - source: "Corollary B (Hartnell-Rall-Wash Conjecture 4.1): connected nontrivial triangle-free graph with well-covered prism has no isolatable vertex"
       lean: "WellCoveredPrisms.not_isIsolatable_of_isWellCovered_prism"
       module: Challenge
       status: proved
       note: >-
-        Settles Conjecture 4.1 of Hartnell, Rall, and Wash (2018, arXiv:1703.08716), strictly
+        Proves Conjecture 4.1 of Hartnell, Rall, and Wash (2018, arXiv:1703.08716), strictly
         strengthening it by dropping the 4-cycle hypothesis.
     - source: "Theorem C: characterization of well-covered prisms of all finite triangle-free graphs"
       lean: "WellCoveredPrisms.isWellCovered_prism_iff"
